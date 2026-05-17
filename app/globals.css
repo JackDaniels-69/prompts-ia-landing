@@ -1,0 +1,265 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap");
+
+:root {
+  --bg: #050508;
+  --surface: #0d1120;
+  --border: rgba(99, 179, 237, 0.12);
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --gold: #f59e0b;
+  --green: #34d399;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Noise overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Syne", sans-serif;
+  font-weight: 700;
+}
+
+/* ── Badge pulse dot ── */
+@keyframes pulse_dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.4);
+  }
+}
+
+.badge-dot {
+  animation: pulse_dot 2s infinite;
+}
+
+/* ── Book float ── */
+@keyframes float {
+  0%,
+  100% {
+    transform: perspective(1200px) rotateY(-18deg) rotateX(4deg) translateY(0);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(-18deg) rotateX(4deg)
+      translateY(-14px);
+  }
+}
+
+.book-3d {
+  animation: float 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 40px 60px rgba(56, 189, 248, 0.25));
+}
+
+/* ── Chip floats ── */
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.chip-1 {
+  animation: chip-float 4s ease-in-out infinite;
+}
+.chip-2 {
+  animation: chip-float 4s ease-in-out 1.5s infinite;
+}
+.chip-3 {
+  animation: chip-float 4s ease-in-out 0.8s infinite;
+}
+
+/* ── CTA glow pulse ── */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 50px rgba(56, 189, 248, 0.35), 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 70px rgba(56, 189, 248, 0.55), 0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Book spine ── */
+.book-spine {
+  position: absolute;
+  left: -22px;
+  top: 4px;
+  bottom: 4px;
+  width: 22px;
+  background: linear-gradient(90deg, #060910, #0d1120);
+  border-radius: 4px 0 0 4px;
+  transform: rotateY(-90deg) translateX(-11px);
+  transform-origin: right;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Book shadow ── */
+.book-shadow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 40px;
+  background: radial-gradient(
+    ellipse,
+    rgba(56, 189, 248, 0.2) 0%,
+    transparent 70%
+  );
+  filter: blur(12px);
+}
+
+/* ── FAQ accordion ── */
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s;
+  padding: 0 24px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding-bottom: 20px;
+}
+
+.faq-arrow {
+  transition: transform 0.3s;
+}
+
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+}
+
+/* ── Grid background ── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(56, 189, 248, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Benefit card hover glow ── */
+.benefit-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.04) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 16px;
+}
+
+.benefit-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Price card top line + glow ── */
+.price-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--accent2),
+    var(--accent),
+    var(--accent2)
+  );
+}
+
+.price-card::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.06) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* ── Final CTA radial bg ── */
+.final-cta-radial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(56, 189, 248, 0.07) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
